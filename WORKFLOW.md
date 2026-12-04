@@ -61,6 +61,16 @@ Run media-judge on the assembled movie with `--platform youtube --one-character`
 - QA report in `qa/`.
 - Only then upload to YouTube.
 
+## Memory — how I remember everything
+
+See `WORKFLOW-MEMORY.md`. Short version: memory lives in the movie folder, not in my head.
+
+- Story Bible (`storyboard/story-bible.md`) — whole movie, scene by scene, S01, S02…
+- Frozen cards (`cast/`, `locations/`) — passports word-for-word, never paraphrased.
+- Continuity Ledger (`continuity/ledger.md`) — tick box for every character, prop, location, and scene. Updated after every scene.
+- Scene Card (`continuity/scene-S01.md`…) — filled **before** each scene, from the files, never from memory. No scene card = no generation.
+- Automatic check: `python3 tools/continuity_check.py movies/<movie-name>` — PASS, or a list of exactly what is missing.
+
 ## Consistency rules — never break these
 
 1. Same passport, word for word, in every prompt.
@@ -75,9 +85,10 @@ Copy `template/` to `movies/<movie-name>/`:
 
 ```
 movies/<movie-name>/
-  storyboard/     your storyboard + scene list
+  storyboard/     your storyboard + story-bible.md
   cast/           passports, sheets, faces, voices, board.md
   locations/      empty location cards
+  continuity/     ledger.md + scene-S01.md cards + handover.md
   scenes/stills/  approved scene stills
   scenes/video/   clips per scene
   qa/             judge reports, rankings, overrides
