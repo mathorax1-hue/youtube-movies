@@ -17,6 +17,12 @@ in the private repo at `movies/pearl-of-the-wayfarer/AI-VIDEO-GUIDE.md`,
 with copy-paste prompts for all 6 clips in
 `movies/pearl-of-the-wayfarer/scenes/prompts/clip-prompts.md`.
 
+**For any movie, not just this one:** use `UNIVERSAL-AI-VIDEO-PROMPTS.md`
+— the master file with the full 10-phase sequence, the master rules, and
+every copy-paste template. Give that whole file to any AI with the movie
+files and it can make the film. Blank templates to start a new movie from:
+`template/universal/`.
+
 ## 1. What you need
 
 ### 1.1 Access — pick ONE route

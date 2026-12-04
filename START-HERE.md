@@ -16,7 +16,8 @@ You do not need to ask Muse. You do not need to know the whole history. Follow t
 1. This file — you are reading it.
 2. `README.md` — what the two repos are, and the folder map.
 3. `WORKFLOW.md` — how a movie is made, Step 1 to Step 6.
-4. `WORKFLOW-MEMORY.md` — how nothing gets forgotten: Story Bible, Ledger, Scene Cards.
+4. `UNIVERSAL-AI-VIDEO-PROMPTS.md` — the master file for ANY movie: the full 10-phase sequence, the master rules, and every copy-paste template (brief, passport, prop, location, Scene Card, still prompt, video prompt, music prompt). Give this whole file to any AI and it can make the film. Blank templates to start a new movie from: `template/universal/`.
+5. `WORKFLOW-MEMORY.md` — how nothing gets forgotten: Story Bible, Ledger, Scene Cards.
 5. `WORKFLOW-MULTI-MOVIE.md` — how 1 or 2 movies stay separate.
 6. `AGENT-RULES.md` — the rules every worker must follow. Read all 8.
 7. `ONBOARDING.md` — train yourself: setup, checks, and a practice scene.
