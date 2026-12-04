@@ -1,0 +1,31 @@
+name: Validate public studio
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist
+        run: |
+          test -f WORKFLOW.md
+          test -f SKILLS.md
+          test -f README.md
+          test -d template/cast
+          test -d template/locations
+          test -d template/storyboard
+          test -d template/scenes/stills
+          test -d template/scenes/video
+          test -d template/qa
+          test -d template/final
+      - name: No private media in the public repo
+        run: |
+          # Videos, audio, and large media belong in the private repo, not here.
+          if find . -type f \( -iname '*.mp4' -o -iname '*.mov' -o -iname '*.wav' -o -iname '*.mp3' \) -not -path './.git/*' | grep -q .; then
+            echo "Found video/audio files in the public repo. Move them to youtube-movies-private."
+            exit 1
+          fi
+          echo "OK: no video/audio files, structure is valid."
