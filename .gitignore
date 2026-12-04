@@ -1,0 +1,12 @@
+# Public repo: no generated videos, audio, or private data
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.mkv
+*.webm
+# Local / private
+movies/
+*.pem
+*.key
+.env
