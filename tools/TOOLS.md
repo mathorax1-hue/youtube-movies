@@ -19,12 +19,15 @@ Checked on 4 Dec 2026, updated after installing all missing tools the same day. 
 
 Vendored copies of all 17 skills live in `skills/` — see `SKILLS.md` for the list, sources, and install commands. They are MIT-licensed, from vargHQ/skills and GenielabsOpenSource/style-consistency-ai. Re-install from source with the commands in `SKILLS.md` to get updates; the vendored copies are the versions used at setup, so a movie can be rebuilt from this repo alone, without re-downloading the skills.
 
+## Main generator — Muse (owner, 4 Dec 2026)
+
+**Muse is the main video generator, not varg or any other provider.** Muse's built-in image/video tools generate stills and clips, with the same passports, sheets, and scene structure. A varg / other provider may be added later by the owner, but it is not required and it is not the main route.
+
+YouTube upload is also later — the owner will give the YouTube account later. Until then, movies are made and checked here, not uploaded.
+
 ## Accounts / keys — none stored here, ever
 
 No image/video API keys were in the environment at setup (no VARG_API_KEY, Gemini, Fal, Replicate, OpenAI, or xAI key). Keys live in the environment / secure storage, never in a file in this repo.
-
-- With varg connected: Nano Banana for stills, Kling / Seedance for video, with caching.
-- Without it: generation uses Muse's built-in image/video tools, with the same passports, sheets, and scene structure.
 
 ## What is NOT stored in this repo, and why
 

@@ -1,0 +1,91 @@
+{
+  "checked": "2026-12-04",
+  "note": "Re-installed 4 Dec 2026, all 17 skills, hashes unchanged from first install \u2014 no updates available. Audit: vargHQ skills medium (Snyk, 1 issue each), Genielabs low / not flagged. Re-check monthly with: npx skills add <source> --skill <name> -y -g --json",
+  "skills": [
+    {
+      "name": "caption-styles",
+      "version": "0.1.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "character-consistency",
+      "version": null,
+      "source": "GenielabsOpenSource/style-consistency-ai"
+    },
+    {
+      "name": "character-passport",
+      "version": "1.0.2",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "code-to-video-previz",
+      "version": "1.0.1",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "edit-footage-with-code",
+      "version": "1.0.2",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "find-references",
+      "version": "2.0.2",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "kling-4-keyframe-film",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "kling-4-prompting",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "media-download",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "media-judge",
+      "version": "1.0.1",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "model-integration",
+      "version": null,
+      "source": "GenielabsOpenSource/style-consistency-ai"
+    },
+    {
+      "name": "varg-ai",
+      "version": "2.2.5",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "varg-character-design",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "varg-consistent-characters",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "varg-previz",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "varg-video-editing",
+      "version": "1.0.0",
+      "source": "vargHQ/skills"
+    },
+    {
+      "name": "video-moodboard",
+      "version": "1.0.1",
+      "source": "vargHQ/skills"
+    }
+  ]
+}

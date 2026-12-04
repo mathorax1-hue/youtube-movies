@@ -39,3 +39,28 @@ These rules apply to Muse, and to any other agent working in these repos. Break 
 ## 8. If you are unsure which movie you are in
 - Stop. Re-read `movies/README.md` and the Ledger.
 - Ask the owner which movie is active. Do not guess, do not mix.
+
+## 9. Approval gates — never auto-upload
+- Cast approval, stills approval, and final movie approval are all owner approvals. No step moves past a gate without a yes.
+- **Never auto-upload to YouTube.** Upload is a separate, owner-approved step, later, with the YouTube account the owner gives.
+- Muse is the main video generator. A paid provider is only used later, if the owner says so.
+
+## 10. Consent and copyright
+- No real person's face without consent. No celebrity / living actor. No brand logos in a passport.
+- No copyrighted clips, music, or stock photos used as a character without a licence.
+- Music and sound are AI-generated only — see `WORKFLOW-MUSIC.md`. No downloaded / stock / copyrighted music, ever.
+
+## 11. Takes — never overwrite
+- File names: `scene-01-take-1.png`, `scene-01-take-2.png`, `scene-01-take-1.mp4`… Never overwrite take 1.
+- Log every take in `qa/cost-log.csv` and in the Ledger, approved or rejected, with the reason.
+- A scene with 3+ rejected takes needs a prompt / reference fix, not another re-roll.
+
+## 12. What to keep, what to delete
+- Keep: Story Bible, Character Bible, Ledger, Scene Cards, approved stills/clips, final movie, QA reports, cost log.
+- Rejected takes: keep the file, list it in the Ledger with the reason, do not retry it as new.
+- Render caches / temp files: delete after final assembly.
+- Final movies over 100 MB: GitHub caps a single file at 100 MB — use Git LFS / Releases, not plain commits.
+
+## 13. Checks before push
+- Both `continuity_check.py` and `multi_movie_check.py` must pass. A failed Action blocks a merge to `main`.
+- Test the Actions for real before real work: a test push must trigger `validate.yml` / `movie-check.yml` and pass. If a run fails, fix it before the next movie scene.
