@@ -2,6 +2,8 @@
 
 Install with the `skills` CLI (`npx skills add ...`).
 
+Vendored copies of all 5 skills are also stored in this repo under `skills/`, so a movie can be rebuilt from this repo alone, again and again, without re-downloading them. Re-install from source with the commands below to get updates.
+
 ## vargHQ/skills
 
 ```

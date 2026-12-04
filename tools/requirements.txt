@@ -1,0 +1,6 @@
+# Python libraries used by the vendored skills
+# Install with pip / uv — versions are the ones checked at setup, not pinned requirements.
+Pillow==10.2.0
+numpy==1.26.4
+# opencv-python — needed by media-judge / face checks, not installed at setup
+# faster-whisper — needed only for voice-against-script checking

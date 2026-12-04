@@ -23,6 +23,17 @@ See [SKILLS.md](SKILLS.md) for the 5 skills used and how to install them.
 ```
 WORKFLOW.md
 SKILLS.md
+skills/           vendored copies of the 5 skills used, so they can be reused again and again
+  character-passport/
+  character-consistency/
+  media-judge/
+  model-integration/
+  varg-consistent-characters/
+tools/
+  TOOLS.md        tools checked, versions, and what is still missing
+  setup.sh        re-checks all tools on a new machine
+  requirements.txt
+  NEEDS.md        skills and tools not yet installed
 template/
   cast/           passports, sheets, faces, voices, board.md
   locations/      empty location cards
@@ -33,6 +44,7 @@ template/
   final/          assembled movie + captions
 .github/workflows/
   validate.yml    public Actions check: structure + no private files
+  movie-validate.yml  reusable workflow, called by the private repo
 ```
 
 Copy `template/` to `movies/<movie-name>/` in the private repo for each new movie.
