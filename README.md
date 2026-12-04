@@ -23,7 +23,7 @@ See [SKILLS.md](SKILLS.md) for the 5 skills used and how to install them.
 ```
 WORKFLOW.md
 SKILLS.md
-skills/           vendored copies of the 5 skills used, so they can be reused again and again
+skills/           vendored copies of all 17 skills used, so they can be reused again and again, directly from this repo
   character-passport/
   character-consistency/
   media-judge/

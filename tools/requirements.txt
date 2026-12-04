@@ -1,6 +1,7 @@
 # Python libraries used by the vendored skills
-# Install with pip / uv — versions are the ones checked at setup, not pinned requirements.
-Pillow==10.2.0
-numpy==1.26.4
-# opencv-python — needed by media-judge / face checks, not installed at setup
-# faster-whisper — needed only for voice-against-script checking
+# Install into the uv venv: uv venv venv && uv pip install --python venv/bin/python -r tools/requirements.txt
+# Versions are the ones installed 4 Dec 2026.
+opencv-python-headless==5.1.0.95
+faster-whisper==1.2.1
+Pillow==13.0.0
+numpy==2.5.5
