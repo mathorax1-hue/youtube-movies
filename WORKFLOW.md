@@ -47,6 +47,7 @@ For each storyboard scene:
 - Each approved still becomes one video clip, with its dialogue written verbatim in the prompt.
 - Save to `scenes/video/scene-01.mp4`, etc.
 - Trim dead air at the start/end, keep dialogue tight.
+- **If Muse cannot generate AI video here** (its video tool is blocked in this country/region, 403): do NOT retry it. Build the film from the stills with local motion (see the Pearl of the Wayfarer take 2), and hand the work to someone who CAN generate AI video using `AI-VIDEO-GUIDE.md` — the full guide, with the exact varg/Kling 4 call, costs, QA checklist, and copy-paste prompts. The movie-specific version lives in the private repo with each movie.
 
 ## Step 5 — Judge, rank, fix cheapest first
 
