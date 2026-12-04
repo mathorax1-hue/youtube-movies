@@ -58,6 +58,14 @@ Read these first. Breaking one of them is a mistake, not a style choice.
     chat message.** Keys live in secure storage only.
 12. **If a clip cannot be made to work after 3 takes, stop.** Tell the
     owner which clip and what went wrong. Do not burn credits guessing.
+13. **Nothing is ever deleted, nothing goes to waste.** Every take lands
+    in `takes/` first. The winner moves to `approved/` (exactly one per
+    scene). Every loser moves to `rejected/` with its reason written in
+    `scenes/video/CLIPS-MANIFEST.md` — never deleted, never retried as if
+    it were new. The same for stills and audio. The finished film lives in
+    `final/approved/` (exactly one file); superseded finals move to
+    `final/rejected/` with their reason. If you cannot find a clip, look
+    in the Manifest first — it lists every clip, where it is, and why.
 
 ---
 
@@ -139,17 +147,35 @@ movies/<movie-slug>/
     scene-card-S01.md       one per scene, filled before the scene
     handover.md             so a new person/AI can take over
   scenes/
-    stills/scene-S01-take-1.jpg …
-    video/scene-S01-take-1.mp4 …
+    stills/
+      approved/             approved stills (one per scene)
+      takes/                new stills land here first
+      rejected/             rejected stills + reason (in ledger)
+    video/
+      approved/             approved clips (one per scene)
+      takes/                new takes land here first
+      rejected/             rejected takes + reasons (in Manifest)
+      archive/              silent assemblies, concat lists, bookkeeping
+      CLIPS-MANIFEST.md     every clip: where it is, approved/rejected, why
     prompts/clip-prompts.md  copy-paste prompts, one per clip
-    audio/beats.json        locked audio timings (if any)
-    audio/bg-main.wav       AI-generated music
+    audio/
+      approved/             approved music / voice tracks
+      takes/                new audio takes land here first
+      rejected/             rejected audio + reason
+      beats.json            locked audio timings (if any)
   qa/
     cost-log.csv            one row per take: scene, model, cost, take
     audio-check.md          loudness pass/fail
+    frame grabs             one frame per clip from the final film
   final/
-    <movie>-final.mp4       the finished film
+    approved/               the current finished film (one file)
+    rejected/               superseded finished films, kept, with reason
+    archive/                old finals, kept
 ```
+
+Blank copy of this exact structure: `template/universal/` in the public
+repo — copy that folder to start a new movie, and every file already has
+its place.
 
 One folder per movie. One active movie at a time. One movie per commit,
 commit message starting `[<slug>]`. Shared skills/tools/template are never
