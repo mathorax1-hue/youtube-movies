@@ -31,13 +31,16 @@ jobs:
           test -d "${{ inputs.movie_path }}/final"
       - name: No secrets in tracked files
         run: |
-          # Fail on obvious secret patterns. This only reads file names
-          # and small text files in this repo — it sends nothing anywhere.
-          if grep -R -i -E '(VARG_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|FAL_KEY|REPLICATE_API_TOKEN|XAI_API_KEY|ghp_[A-Za-z0-9]{20,}|github_pat_)' --exclude-dir=.git . 2>/dev/null | grep -v -E '^\./\.github/workflows/movie-validate\.yml' | grep -q .; then
-            echo "Possible secret found in tracked files. Remove it and use secure storage instead."
+          # Flag real secret VALUES only, not key NAMES in docs.
+          # A doc saying "no VARG_API_KEY here" must NOT fail.
+          # A line like VARG_API_KEY=sk-... or a ghp_ token MUST fail.
+          # List file names only (-l), never print a secret value to the log.
+          if grep -R -l -E '(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|(VARG_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY|FAL_KEY|REPLICATE_API_TOKEN|XAI_API_KEY)[[:space:]]*=[[:space:]]*['\''"]?[A-Za-z0-9_-]{16,})' --exclude-dir=.git . 2>/dev/null | grep -q .; then
+            echo "Possible secret value found in tracked files. Remove it and use secure storage instead."
+            grep -R -l -E '(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9-]{20,}|(VARG_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY|FAL_KEY|REPLICATE_API_TOKEN|XAI_API_KEY)[[:space:]]*=[[:space:]]*['\''"]?[A-Za-z0-9_-]{16,})' --exclude-dir=.git . 2>/dev/null
             exit 1
           fi
-          echo "OK: no obvious secrets found."
+          echo "OK: no secret values found."
       - name: No oversized non-LFS files
         run: |
           # GitHub caps a single file at 100 MB. Large media must be LFS.
