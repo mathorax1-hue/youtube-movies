@@ -1,0 +1,49 @@
+name: Movie validate (reusable)
+
+# Reusable workflow. The private repo calls this — it runs in the
+# caller's repo, so private files and logs stay private.
+# Nothing here uploads, publishes, or sends anything to the public repo.
+on:
+  workflow_call:
+    inputs:
+      movie_path:
+        description: "Movie folder to check, e.g. movies/template"
+        required: false
+        default: "movies/template"
+        type: string
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Movie structure exists
+        run: |
+          test -f WORKFLOW.md
+          test -d "${{ inputs.movie_path }}/cast"
+          test -d "${{ inputs.movie_path }}/locations"
+          test -d "${{ inputs.movie_path }}/storyboard"
+          test -d "${{ inputs.movie_path }}/scenes/stills"
+          test -d "${{ inputs.movie_path }}/scenes/video"
+          test -d "${{ inputs.movie_path }}/qa"
+          test -d "${{ inputs.movie_path }}/final"
+      - name: No secrets in tracked files
+        run: |
+          # Fail on obvious secret patterns. This only reads file names
+          # and small text files in this repo — it sends nothing anywhere.
+          if grep -R -i -E '(VARG_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|FAL_KEY|REPLICATE_API_TOKEN|XAI_API_KEY|ghp_[A-Za-z0-9]{20,}|github_pat_)' --exclude-dir=.git . 2>/dev/null | grep -v -E '^\./\.github/workflows/movie-validate\.yml' | grep -q .; then
+            echo "Possible secret found in tracked files. Remove it and use secure storage instead."
+            exit 1
+          fi
+          echo "OK: no obvious secrets found."
+      - name: No oversized non-LFS files
+        run: |
+          # GitHub caps a single file at 100 MB. Large media must be LFS.
+          # This check only lists sizes — it does not upload files.
+          find . -type f -not -path './.git/*' -size +90M | while read -r f; do
+            echo "Oversized file (over 90 MB, not LFS-safe): $f"
+            exit 1
+          done
+          echo "OK: no oversized files found."
