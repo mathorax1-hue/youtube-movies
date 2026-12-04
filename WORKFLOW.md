@@ -101,4 +101,4 @@ movies/<movie-name>/
 
 ## Current setup note
 
-No image/video API keys were found in the environment (no VARG_API_KEY, Gemini, Fal, Replicate, OpenAI, or xAI key). So I will generate with Muse's built-in image/video tools, using these 5 skills as the method. If you want the exact varg pipeline (Nano Banana / Kling on varg), connect varg and I will switch the execution layer to it — the passports, sheets, and scene structure stay the same.
+Muse is the main video generator, using Muse's built-in image/video tools. Varg skills are used as the method only — passports, sheets, shot plans, prompts — with APIs skipped. No varg API key, no varg API calls. The passports, sheets, and scene structure stay the same.

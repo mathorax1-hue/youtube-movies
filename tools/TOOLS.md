@@ -21,13 +21,13 @@ Vendored copies of all 17 skills live in `skills/` — see `SKILLS.md` for the l
 
 ## Main generator — Muse (owner, 4 Dec 2026)
 
-**Muse is the main video generator, not varg or any other provider.** Muse's built-in image/video tools generate stills and clips, with the same passports, sheets, and scene structure. A varg / other provider may be added later by the owner, but it is not required and it is not the main route.
+**Muse is the main video generator, not varg or any other provider.** Muse's built-in image/video tools generate stills and clips, with the same passports, sheets, and scene structure. Varg skills are used as the method only — passports, sheets, shot plans, prompts — with APIs skipped. No varg API key, no varg API calls.
 
 YouTube upload is also later — the owner will give the YouTube account later. Until then, movies are made and checked here, not uploaded.
 
 ## Accounts / keys — none stored here, ever
 
-No image/video API keys were in the environment at setup (no VARG_API_KEY, Gemini, Fal, Replicate, OpenAI, or xAI key). Keys live in the environment / secure storage, never in a file in this repo.
+No API keys are used for video generation. Varg APIs are skipped by the owner's rule, 4 Dec 2026. No key is stored in any file in this repo.
 
 ## What is NOT stored in this repo, and why
 

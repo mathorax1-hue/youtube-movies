@@ -50,4 +50,4 @@ npx skills add vargHQ/skills --skill video-moodboard --skill varg-ai --skill var
 
 - The first 5 skills were installed on 4 Dec 2026 and verified in Muse's custom skills. The 12 above were installed the same day, on the user's "yes install all of the missing tools" reply.
 - The vargHQ skills were flagged medium in the skills.sh audit (Snyk, 1 issue each); the Genielabs skills were low / not flagged.
-- No image/video API keys are required for the workflow itself. To use the exact varg pipeline (Nano Banana / Kling on varg), connect varg with a `VARG_API_KEY` or the varg MCP. Without it, generation uses Muse's built-in image/video tools, with the same passports, sheets, and scene structure.
+- No image/video API keys are required for the workflow itself. Varg skills are used as the method only — passports, sheets, shot plans, prompts — with APIs skipped. Generation uses Muse's built-in image/video tools, with the same passports, sheets, and scene structure.

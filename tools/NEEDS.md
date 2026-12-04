@@ -9,6 +9,5 @@ Everything that was missing on 4 Dec 2026 is now installed, except accounts/keys
 
 ## Accounts — later, by the owner
 
-- **Video provider: later.** Muse is the main generator. Varg (`VARG_API_KEY` or varg MCP), or Gemini / Fal / Replicate / OpenAI / xAI, may be added later by the owner. Not required now.
+- **Video provider: skills only, APIs skipped.** Muse is the main generator. Varg skills are used as the method only — no API, no key, no API calls. Owner rule, 4 Dec 2026.
 - **YouTube: later.** The owner will give the YouTube account later. Until then, no upload, no upload checklist run.
-- Neither can be installed from a repo — they need the owner to connect them.
