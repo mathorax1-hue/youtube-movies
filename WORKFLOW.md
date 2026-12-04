@@ -61,6 +61,10 @@ Run media-judge on the assembled movie with `--platform youtube --one-character`
 - QA report in `qa/`.
 - Only then upload to YouTube.
 
+## Two movies at once — no merging
+
+See `WORKFLOW-MULTI-MOVIE.md` and `AGENT-RULES.md`. Short version: one folder per movie in the private repo (`movies/<slug>/`), one active movie at a time, work on a branch `movie/<slug>`, one movie per commit (`[<slug>] …`), and run both `tools/continuity_check.py` and `tools/multi_movie_check.py` before every push. The multi-movie check flags any file that references another movie, or uses a character that only exists in another movie.
+
 ## Memory — how I remember everything
 
 See `WORKFLOW-MEMORY.md`. Short version: memory lives in the movie folder, not in my head.
